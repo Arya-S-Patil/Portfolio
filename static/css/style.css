@@ -86,7 +86,7 @@ body:has(.loading-screen:not(.hidden)) {
     justify-content: center;
 }
 
-.loading-gif {
+.loading-video {
     width: 100vw;
     height: 100vh;
     object-fit: cover;
@@ -1080,7 +1080,8 @@ body:has(.loading-screen:not(.hidden)) {
     position: relative;
 }
 
-.project-image img {
+.project-image img,
+.project-image video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1096,8 +1097,8 @@ body:has(.loading-screen:not(.hidden)) {
     transition: opacity 0.5s ease;
 }
 
-/* GIF - hidden by default */
-.project-gif-img {
+/* Project video - hidden by default */
+.project-video {
     position: absolute;
     top: 0;
     left: 0;
@@ -1105,16 +1106,17 @@ body:has(.loading-screen:not(.hidden)) {
     transition: opacity 0.5s ease;
 }
 
-/* When project card is in view, show GIF */
+/* When project card is in view, show its video */
 .project-card.in-view .project-static-img {
     opacity: 0;
 }
 
-.project-card.in-view .project-gif-img {
+.project-card.in-view .project-video {
     opacity: 1;
 }
 
-.project-card:hover .project-image img {
+.project-card:hover .project-image img,
+.project-card:hover .project-image video {
     transform: scale(1.1);
 }
 
@@ -1231,7 +1233,7 @@ body:has(.loading-screen:not(.hidden)) {
     background: var(--cream);
 }
 
-.portrait-gif {
+.portrait-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1826,7 +1828,7 @@ body:has(.loading-screen:not(.hidden)) {
         pointer-events: auto !important;
     }
 
-    .loading-gif {
+    .loading-video {
         width: 100vw;
         height: 100vh;
         object-fit: cover;

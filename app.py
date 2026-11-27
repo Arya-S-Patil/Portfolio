@@ -11,7 +11,7 @@ PROJECTS = [
         'category': 'Internship Project',
         'category_slug': 'internship-project',
         'image': 'static/assets/Internship doc portfolio/internship doccument_-01.webp',
-        'gif': 'assets/loading.gif',
+        'video': 'assets/loading.mp4',
         'flip_text': 'Internship Project',
         'description': 'A collection of work and documentation from my internship.',
         'images': [
@@ -64,7 +64,7 @@ PROJECTS = [
         'category': 'Publication Design',
         'category_slug': 'publication',
         'image': 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=800',
-        'gif': 'assets/projects/project-pub-1.gif',  # Project-specific GIF
+        'video': 'assets/projects/project-pub-1.mp4',
         'flip_text': 'Publication Design',
         'description': 'This coffee table book explores the works of Gauri Gill, one of the most acclaimed contemporary photographers and my personal favourite. This project deepened my understanding of conceptual storytelling and print production, allowing me to merge content, context and design into an immersive visual experience.',
         'images': [
@@ -81,7 +81,7 @@ PROJECTS = [
         'category': 'Publication Design',
         'category_slug': 'publication',
         'image': 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800',
-        'gif': 'assets/projects/Artist way zine .gif',  # Project-specific GIF
+        'video': 'assets/projects/artist-way-zine.mp4',
         'flip_text': 'Experimental Publication Design',
         'description': 'Picked up Julia Cameron\'s The Artist\'s Way last summer for a creative reset. This zine is a compilation of that journey, a walk-through ritual and releases. Check out the project for more context.',
         'images': [
@@ -99,7 +99,7 @@ PROJECTS = [
             'static/assets/Artist way zine/12.webp',
             'static/assets/Artist way zine/13.webp',
             'static/assets/Artist way zine/14.webp',
-            'static/assets/Artist way zine/15.GIF',
+            'static/assets/Artist way zine/15.mp4',
             'static/assets/Artist way zine/last_video.webm'
         ]
     },
@@ -111,15 +111,15 @@ PROJECTS = [
         'category': 'Branding & Campaign',
         'category_slug': 'branding',
         'image': 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=800',
-        'gif': 'assets/Beakvox branding project/b1.gif',  # Project-specific GIF
+        'video': 'assets/Beakvox branding project/b1.mp4',
         'flip_text': 'Brand and Visual Identity',
         'description': 'BreakVox is a vibrant music platform dedicated to spotlight independent artists and niche taste. With bold and expressive identity, BreakVox goes beyond casual streaming, building real and meaningful experiences. ',
         'images': [
-            'static/assets/Beakvox branding project/b1.gif',
+            'static/assets/Beakvox branding project/b1.mp4',
             'static/assets/Beakvox branding project/b2.webp',
             'static/assets/Beakvox branding project/b3.webp',
             'static/assets/Beakvox branding project/b4.png',
-            'static/assets/Beakvox branding project/breakvoxprocess.gif',
+            'static/assets/Beakvox branding project/breakvoxprocess.mp4',
             'static/assets/Beakvox branding project/b5.webp',
             'static/assets/Beakvox branding project/b6.webp',
             'static/assets/Beakvox branding project/b7.webp',
@@ -140,7 +140,7 @@ PROJECTS = [
         'category': 'Branding & Campaign',
         'category_slug': 'branding',
         'image': 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200',
-        'gif': 'assets/projects/project-route-1.gif',  # Project-specific GIF
+        'video': 'assets/projects/project-route-1.mp4',
         'flip_text': 'Branding and Campaign Design',
         'description': 'Based on a brief by Ather Energy for the Kyoorius Young Blood Awards, Route Zero is a youth-led riders club built around the philosophy of zero, zero emissions and zero as a circle.This project was developed in collaboration alongside a friend, with equal credit shared for the concept and execution.',
         'images': [
@@ -164,11 +164,11 @@ PROJECTS = [
         'category': '30 Days of Design',
         'category_slug': 'design',
         'image': 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200',
-        'gif': 'assets/30 days of design/1.gif',  # Project-specific GIF
+        'video': 'assets/30 days of design/1.mp4',
         'flip_text': 'Graphic Exploration.',
         'description': 'Born purely out of passion, an unrecognised void led me to tell stories beyond any external pressure, simply allowing creativity to flow. While I have grown since this project, I still keep it as an account of that vulnerable expression. The following is just a glimpse, for a closer look, check out my Instagram.',
         'images': [
-            'static/assets/30 days of design/1.gif',
+            'static/assets/30 days of design/1.mp4',
             'static/assets/30 days of design/1.png',
             'static/assets/30 days of design/2.png',
             'static/assets/30 days of design/3.png',       
@@ -180,7 +180,7 @@ PROJECTS = [
         'category': 'Passion Projects',
         'category_slug': 'design',
         'image': 'static/assets/photoproject/photoproject.webp',
-        'gif': 'assets/projects/photoproject.gif',  # Project-specific GIF
+        'video': 'assets/projects/photoproject.mp4',
         'flip_text': 'An Analog Photo project',
         'description': 'I have stopped telling lies (mostly to myself) is an analog photo project. It started to develop around my time in chennai. Travelling to a new place and allowing it to feel through you can be one of the deepest portals for transformation I believe. To break the monotony of emotions and memory and to experience them from a fleeting lens is what I intended in these frames to carry..',
         'images': [

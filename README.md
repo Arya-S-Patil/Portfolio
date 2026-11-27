@@ -4,10 +4,10 @@ A modern, interactive portfolio website with flipping stickers, animations, and 
 
 ## Features
 
-- **Loading Screen**: Animated GIF on page load
+- **Loading Screen**: Looping video on page load
 - **Interactive Hero Section**: Flippable central image, 4 stickers, and logo banner
 - **Projects Section**: Filterable project grid with scroll-triggered animations
-- **About Section**: Personal bio with animated portrait GIF
+- **About Section**: Personal bio with an animated portrait video
 - **Contact Section**: Email, phone, and social media links
 - **Resume Modal**: In-page PDF viewer with download option
 - **Project Detail Modal**: Full project galleries with navigation
@@ -61,7 +61,7 @@ Portfolio/
 │   │   ├── sticker3-back.webp
 │   │   ├── sticker4.webp
 │   │   ├── sticker4-back.webp
-│   │   ├── portrait.gif
+│   │   ├── portrait.mp4
 │   │   ├── behance-icon.webp
 │   │   ├── instagram-icon.webp
 │   │   ├── linkedin-icon.webp
@@ -70,9 +70,9 @@ Portfolio/
 │   │   ├── Cross.webp
 │   │   └── next.webp
 │   └── assets/
-│       ├── loading.gif         # Loading animation
+│       ├── loading.mp4         # Loading animation
 │       ├── resume.pdf          # Resume PDF used by modal
-│       ├── projects/           # Project GIFs and preview assets
+│       ├── projects/           # Project preview videos
 │       ├── Artist way zine/    # Publication project assets
 │       ├── Beakvox branding project/  # Branding project assets
 │       ├── Internship doc portfolio/  # Internship project pages
@@ -93,7 +93,7 @@ Replace the actual files used by the current repo:
 - `static/images/profile-back.webp` - alternate profile image
 - `static/images/sticker1.webp` to `static/images/sticker4.webp` - sticker fronts
 - `static/images/sticker1-back.webp` to `static/images/sticker4-back.webp` - sticker backs
-- `static/images/portrait.gif` - animated portrait
+- `static/images/portrait.mp4` - animated portrait
 
 #### Social Icons
 - `static/images/behance-icon.webp`
@@ -102,7 +102,7 @@ Replace the actual files used by the current repo:
 - `static/images/medium-icon.webp`
 
 #### Loading and Resume
-- `static/assets/loading.gif`
+- `static/assets/loading.mp4`
 - `static/assets/resume.pdf`
 
 #### Project Asset Folders
@@ -134,7 +134,7 @@ Each project object includes:
 - `category` - display category name
 - `category_slug` - filter slug used by the UI
 - `image` - initial thumbnail image URL
-- `gif` - project preview GIF path relative to `static/`
+- `video` - project preview video path relative to `static/`
 - `description` - project description
 - `images` - list of asset paths used by the project detail modal
 
@@ -169,7 +169,7 @@ The app listens on port `10000` by default.
 
 - The repo uses `.webp` image assets in `static/images/`.
 - `static/assets/resume.pdf` is the resume file used by the resume modal.
-- Project preview GIF paths are configured in `app.py` relative to `static/`.
+- Project preview video paths are configured in `app.py` relative to `static/`.
 - `requirements.txt` currently includes `Flask==3.0.0` and `gunicorn`.
 
 ##  API Endpoints
@@ -216,9 +216,9 @@ Mobile-specific features:
 - **Close**: Click outside or click another item
 
 ### Project Cards
-- **Scroll Trigger**: GIF plays when card scrolled into view
+- **Scroll Trigger**: Project video plays when its card enters the viewport
 - **Click**: Opens project detail modal with full gallery
-- **Static Image**: Shows by default, GIF replaces on scroll
+- **Static Image**: Shows by default, video replaces it on scroll
 
 ### Project Detail Modal
 - **Navigation**: Previous/Next buttons to cycle through projects
@@ -246,7 +246,7 @@ Mobile-specific features:
 
 **Change animation timings** (style.css):
 - Hero animation: Look for `@keyframes sticker*-fly-in`
-- GIF scroll trigger: `js/main.js` - search for `IntersectionObserver`
+- Video scroll trigger: `js/main.js` - search for `IntersectionObserver`
 
 **Adjust banner responsiveness**: 
 - Check mobile media queries starting at line 1333

@@ -20,8 +20,9 @@
     <!-- Loading Screen -->
     <div class="loading-screen" id="loading-screen">
         <div class="loading-content">
-            <img src="{{ url_for('static', filename='assets/loading.gif') }}" alt="Loading" class="loading-gif"
-                id="loading-gif">
+            <video src="{{ url_for('static', filename='assets/loading.mp4') }}"
+                class="loading-video" id="loading-video" autoplay loop muted playsinline
+                aria-label="Loading animation"></video>
 
         </div>
     </div>
@@ -177,9 +178,10 @@
                     <!-- Static image (default) -->
                     <img src="{{ project.image }}" alt="{{ project.title }}" class="project-static-img">
 
-                    <!-- GIF (plays on scroll) -->
-                    <img src="{{ url_for('static', filename=project.gif) }}"
-                        alt="{{ project.title }} animation" class="project-gif-img">
+                    <!-- Video (plays on scroll) -->
+                    <video src="{{ url_for('static', filename=project.video) }}"
+                        class="project-video" autoplay loop muted playsinline
+                        aria-label="{{ project.title }} animation"></video>
                 </div>
 
                 <div class="project-info">
@@ -243,8 +245,9 @@
                     </div>
 
                     <div class="about-portrait-container">
-                        <img src="{{ url_for('static', filename='images/portrait.gif') }}" alt="Portrait GIF"
-                            class="portrait-gif">
+                        <video src="{{ url_for('static', filename='images/portrait.mp4') }}"
+                            class="portrait-video" autoplay loop muted playsinline
+                            aria-label="Portrait animation"></video>
                     </div>
                 </div>
 

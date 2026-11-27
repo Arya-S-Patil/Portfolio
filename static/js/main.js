@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
                 
-                // Special handling for project cards - play GIF
+                // Special handling for project cards - play video
                 if (entry.target.classList.contains('project-card')) {
                     entry.target.classList.add('in-view');
                 }
@@ -307,14 +307,14 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(data => {
             projects = data;
             
-            // Preload all project images in the background during the 5s loading screen
+            // Preload all project media in the background during the 5s loading screen
             preloadProjectImages(projects);
         });
 
-    // Global array to prevent garbage collection of preloaded images
+    // Global array to prevent garbage collection of preloaded media
     window._preloadedImages = [];
 
-    // Preloads images so they show up instantly when a project is clicked
+    // Preloads project media so it shows up quickly when a project is clicked
     function preloadProjectImages(projectsData) {
         projectsData.forEach(project => {
             // Preload detail window images
@@ -333,11 +333,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 img.src = project.image.startsWith('http') ? project.image : ('/' + project.image);
                 window._preloadedImages.push(img);
             }
-            // Preload gif
-            if (project.gif) {
-                const img = new Image();
-                img.src = '/static/' + project.gif;
-                window._preloadedImages.push(img);
+            // Preload project video
+            if (project.video) {
+                const video = document.createElement('video');
+                video.src = '/static/' + project.video;
+                video.preload = 'auto';
+                video.muted = true;
+                video.load();
+                window._preloadedImages.push(video);
             }
         });
     }
