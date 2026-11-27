@@ -111,7 +111,7 @@ PROJECTS = [
         'category': 'Branding & Campaign',
         'category_slug': 'branding',
         'image': 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=800',
-        'gif': 'assets/projects/project-brand-1.gif',  # Project-specific GIF
+        'gif': 'assets/Beakvox branding project/b1.gif',  # Project-specific GIF
         'flip_text': 'Brand and Visual Identity',
         'description': 'BreakVox is a vibrant music platform dedicated to spotlight independent artists and niche taste. With bold and expressive identity, BreakVox goes beyond casual streaming, building real and meaningful experiences. ',
         'images': [
@@ -164,7 +164,7 @@ PROJECTS = [
         'category': '30 Days of Design',
         'category_slug': 'design',
         'image': 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200',
-        'gif': 'assets/projects/project-design-1.gif',  # Project-specific GIF
+        'gif': 'assets/30 days of design/1.gif',  # Project-specific GIF
         'flip_text': 'Graphic Exploration.',
         'description': 'Born purely out of passion, an unrecognised void led me to tell stories beyond any external pressure, simply allowing creativity to flow. While I have grown since this project, I still keep it as an account of that vulnerable expression. The following is just a glimpse, for a closer look, check out my Instagram.',
         'images': [

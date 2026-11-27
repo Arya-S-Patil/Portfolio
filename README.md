@@ -48,7 +48,6 @@ Portfolio/
 ├── static/
 │   ├── css/
 │   │   ├── style.css           # Main stylesheet
-│   │   └── style.css.bak       # Backup stylesheet
 │   ├── js/
 │   │   └── main.js             # Front-end behavior and filtering
 │   ├── images/                 # Hero and UI images
@@ -63,23 +62,22 @@ Portfolio/
 │   │   ├── sticker4.webp
 │   │   ├── sticker4-back.webp
 │   │   ├── portrait.gif
-│   │   ├── portrait.webp
 │   │   ├── behance-icon.webp
 │   │   ├── instagram-icon.webp
 │   │   ├── linkedin-icon.webp
 │   │   ├── medium-icon.webp
 │   │   ├── Back.webp
 │   │   ├── Cross.webp
-│   │   ├── next.webp
-│   │   └── previous.webp
+│   │   └── next.webp
 │   └── assets/
 │       ├── loading.gif         # Loading animation
-│       ├── loading2.gif        # Alternate loading animation
 │       ├── resume.pdf          # Resume PDF used by modal
 │       ├── projects/           # Project GIFs and preview assets
 │       ├── Artist way zine/    # Publication project assets
 │       ├── Beakvox branding project/  # Branding project assets
+│       ├── Internship doc portfolio/  # Internship project pages
 │       ├── ather/              # Ather x Route Zero project assets
+│       ├── photoproject/       # Photo project pages
 │       ├── pub1/               # Publication project images
 │       └── 30 days of design/  # Challenge project assets
 ```
@@ -105,13 +103,14 @@ Replace the actual files used by the current repo:
 
 #### Loading and Resume
 - `static/assets/loading.gif`
-- `static/assets/loading2.gif`
 - `static/assets/resume.pdf`
 
 #### Project Asset Folders
 - `static/assets/Artist way zine/`
 - `static/assets/Beakvox branding project/`
+- `static/assets/Internship doc portfolio/`
 - `static/assets/ather/`
+- `static/assets/photoproject/`
 - `static/assets/pub1/`
 - `static/assets/30 days of design/`
 - `static/assets/projects/`
@@ -135,7 +134,7 @@ Each project object includes:
 - `category` - display category name
 - `category_slug` - filter slug used by the UI
 - `image` - initial thumbnail image URL
-- `gif` - project GIF filename in `static/assets/projects/`
+- `gif` - project preview GIF path relative to `static/`
 - `description` - project description
 - `images` - list of asset paths used by the project detail modal
 
@@ -170,7 +169,7 @@ The app listens on port `10000` by default.
 
 - The repo uses `.webp` image assets in `static/images/`.
 - `static/assets/resume.pdf` is the resume file used by the resume modal.
-- Project GIFs are stored in `static/assets/projects/`.
+- Project preview GIF paths are configured in `app.py` relative to `static/`.
 - `requirements.txt` currently includes `Flask==3.0.0` and `gunicorn`.
 
 ##  API Endpoints
