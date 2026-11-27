@@ -176,13 +176,13 @@ PROJECTS = [
     },
     {
         'id': 'photoproject',
-        'title': 'Photo Project',
+        'title': 'I have stopped telling lies (mostly to myself)',
         'category': 'Passion Projects',
         'category_slug': 'design',
         'image': 'static/assets/photoproject/photoproject.webp',
         'gif': 'assets/projects/photoproject.gif',  # Project-specific GIF
-        'flip_text': 'Photo Project',
-        'description': 'A photography project featuring a collection of visual work.',
+        'flip_text': 'An Analog Photo project',
+        'description': 'I have stopped telling lies (mostly to myself) is an analog photo project. It started to develop around my time in chennai. Travelling to a new place and allowing it to feel through you can be one of the deepest portals for transformation I believe. To break the monotony of emotions and memory and to experience them from a fleeting lens is what I intended in these frames to carry..',
         'images': [
             'static/assets/photoproject/photoproject.webp',
             'static/assets/photoproject/photoproject2.webp',
