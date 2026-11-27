@@ -5,6 +5,58 @@ app = Flask(__name__)
 
 # Project data - organized for the specific grid layout
 PROJECTS = [
+    {
+        'id': 'internship-project',
+        'title': 'Internship Project',
+        'category': 'Internship Project',
+        'category_slug': 'internship-project',
+        'image': 'static/assets/Internship doc portfolio/internship doccument_-01.webp',
+        'gif': 'assets/loading.gif',
+        'flip_text': 'Internship Project',
+        'description': 'A collection of work and documentation from my internship.',
+        'images': [
+            'static/assets/Internship doc portfolio/internship doccument_-01.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-02.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-03.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-04.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-05.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-06.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-07.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-08.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-09.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-10.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-11.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-12.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-13.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-14.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-15.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-16.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-17.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-18.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-19.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-20.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-21.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-22.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-23.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-24.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-25.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-26.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-27.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-28.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-29.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-30.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-31.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-32.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-33.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-34.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-35.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-36.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-37.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-38.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-39.webp',
+            'static/assets/Internship doc portfolio/internship doccument_-40.webp',
+        ]
+    },
     # Publication Design - 2 projects (will display as 1 row x 2 columns)
     {
         'id': 'pub-1',
@@ -12,7 +64,7 @@ PROJECTS = [
         'category': 'Publication Design',
         'category_slug': 'publication',
         'image': 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=800',
-        'gif': 'project-pub-1.gif',  # Project-specific GIF
+        'gif': 'assets/projects/project-pub-1.gif',  # Project-specific GIF
         'flip_text': 'Publication Design',
         'description': 'This coffee table book explores the works of Gauri Gill, one of the most acclaimed contemporary photographers and my personal favourite. This project deepened my understanding of conceptual storytelling and print production, allowing me to merge content, context and design into an immersive visual experience.',
         'images': [
@@ -29,7 +81,7 @@ PROJECTS = [
         'category': 'Publication Design',
         'category_slug': 'publication',
         'image': 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800',
-        'gif': 'Artist way zine .gif',  # Project-specific GIF
+        'gif': 'assets/projects/Artist way zine .gif',  # Project-specific GIF
         'flip_text': 'Experimental Publication Design',
         'description': 'Picked up Julia Cameron\'s The Artist\'s Way last summer for a creative reset. This zine is a compilation of that journey, a walk-through ritual and releases. Check out the project for more context.',
         'images': [
@@ -52,14 +104,14 @@ PROJECTS = [
         ]
     },
     
-    # Branding - 2 projects (will display as 1 row x 2 columns) Currently just 1
+    # Branding & Campaign - 2 projects
     {
         'id': 'brand-1',
         'title': 'Breakvox',
-        'category': 'Branding',
+        'category': 'Branding & Campaign',
         'category_slug': 'branding',
         'image': 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=800',
-        'gif': 'project-brand-1.gif',  # Project-specific GIF
+        'gif': 'assets/projects/project-brand-1.gif',  # Project-specific GIF
         'flip_text': 'Brand and Visual Identity',
         'description': 'BreakVox is a vibrant music platform dedicated to spotlight independent artists and niche taste. With bold and expressive identity, BreakVox goes beyond casual streaming, building real and meaningful experiences. ',
         'images': [
@@ -81,14 +133,14 @@ PROJECTS = [
         ]
     },
   
-    # Ather x Route Zero - Single full-width project
+    # Ather x Route Zero - Branding & Campaign
     {
         'id': 'route-1',
         'title': 'Ather x Route Zero Collaboration',
-        'category': 'Ather x Route Zero',
-        'category_slug': 'route',
+        'category': 'Branding & Campaign',
+        'category_slug': 'branding',
         'image': 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200',
-        'gif': 'project-route-1.gif',  # Project-specific GIF
+        'gif': 'assets/projects/project-route-1.gif',  # Project-specific GIF
         'flip_text': 'Branding and Campaign Design',
         'description': 'Based on a brief by Ather Energy for the Kyoorius Young Blood Awards, Route Zero is a youth-led riders club built around the philosophy of zero, zero emissions and zero as a circle.This project was developed in collaboration alongside a friend, with equal credit shared for the concept and execution.',
         'images': [
@@ -108,11 +160,11 @@ PROJECTS = [
     # 30 Days of Design - Single full-width project
     {
         'id': 'design-1',
-        'title': '30 Days of Design Challenge',
+        'title': '30 Days of Design',
         'category': '30 Days of Design',
         'category_slug': 'design',
         'image': 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200',
-        'gif': 'project-design-1.gif',  # Project-specific GIF
+        'gif': 'assets/projects/project-design-1.gif',  # Project-specific GIF
         'flip_text': 'Graphic Exploration.',
         'description': 'Born purely out of passion, an unrecognised void led me to tell stories beyond any external pressure, simply allowing creativity to flow. While I have grown since this project, I still keep it as an account of that vulnerable expression. The following is just a glimpse, for a closer look, check out my Instagram.',
         'images': [
@@ -122,17 +174,45 @@ PROJECTS = [
             'static/assets/30 days of design/3.png',       
         ]
     },
+    {
+        'id': 'photoproject',
+        'title': 'Photo Project',
+        'category': 'Passion Projects',
+        'category_slug': 'design',
+        'image': 'static/assets/photoproject/photoproject.webp',
+        'gif': 'assets/projects/photoproject.gif',  # Project-specific GIF
+        'flip_text': 'Photo Project',
+        'description': 'A photography project featuring a collection of visual work.',
+        'images': [
+            'static/assets/photoproject/photoproject.webp',
+            'static/assets/photoproject/photoproject2.webp',
+            'static/assets/photoproject/photoproject3.webp',
+            'static/assets/photoproject/photoproject4.webp',
+            'static/assets/photoproject/photoproject5.webp',
+            'static/assets/photoproject/photoproject6.webp',
+            'static/assets/photoproject/photoproject7.webp',
+            'static/assets/photoproject/photoproject8.webp',
+            'static/assets/photoproject/photoproject9.webp',
+            'static/assets/photoproject/photoproject10.webp',
+            'static/assets/photoproject/photoproject11.webp',
+            'static/assets/photoproject/photoproject12.webp',
+            'static/assets/photoproject/photoproject13.webp',
+            'static/assets/photoproject/photoproject14.webp',
+            'static/assets/photoproject/photoproject15.webp',
+            'static/assets/photoproject/photoproject16.webp',
+            'static/assets/photoproject/photoproject17.webp',
+        ]
+    },
     
    
 ]
 
 CATEGORIES = [
     {'name': 'All', 'slug': 'all'},
+    {'name': 'Internship Project', 'slug': 'internship-project'},
     {'name': 'Publication Design', 'slug': 'publication'},
-    {'name': 'Branding', 'slug': 'branding'},
-    
-    {'name': 'Ather x Route Zero', 'slug': 'route'},
-    {'name': '30 Days of Design', 'slug': 'design'},
+    {'name': 'Branding & Campaign', 'slug': 'branding'},
+    {'name': 'Passion Projects', 'slug': 'design'},
    
 ]
 

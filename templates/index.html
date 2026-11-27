@@ -178,7 +178,7 @@
                     <img src="{{ project.image }}" alt="{{ project.title }}" class="project-static-img">
 
                     <!-- GIF (plays on scroll) -->
-                    <img src="{{ url_for('static', filename='assets/projects/' + project.gif) }}"
+                    <img src="{{ url_for('static', filename=project.gif) }}"
                         alt="{{ project.title }} animation" class="project-gif-img">
                 </div>
 

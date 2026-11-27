@@ -336,7 +336,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Preload gif
             if (project.gif) {
                 const img = new Image();
-                img.src = '/static/assets/projects/' + project.gif;
+                img.src = '/static/' + project.gif;
                 window._preloadedImages.push(img);
             }
         });
