@@ -259,6 +259,10 @@ def contact():
         print(f"Error: {str(e)}")
         return jsonify({'error': 'Failed to process request'}), 500
 
+@app.route("/health")
+def health():
+    return "ok", 200
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
