@@ -7,13 +7,14 @@ app = Flask(__name__)
 PROJECTS = [
     {
         'id': 'internship-project',
-        'title': 'Internship Project',
+        'title': 'Summer Internship’26 ',
         'category': 'Internship Project',
         'category_slug': 'internship-project',
         'image': 'static/assets/Internship doc portfolio/internship doccument_-01.webp',
         'video': 'assets/loading.mp4',
-        'flip_text': 'Internship Project',
-        'description': 'A collection of work and documentation from my internship.',
+        'flip_text': 'Chennai Photo Biennale Foundation.',
+        'description': 'Description:'
+        'During my three-month (May 15- August 15 2026) internship at Chennai Photo Biennale Foundation, I worked across design, communication and space-making, contributing to projects involving print, exhibition signage, publications, documentation and event communication. Working closely with design, analogue processes and the team at CPB gave me the opportunity to explore design beyond the screen, from conceptualizing to executing and much more.',
         'images': [
             'static/assets/Internship doc portfolio/internship doccument_-01.webp',
             'static/assets/Internship doc portfolio/internship doccument_-02.webp',

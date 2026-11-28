@@ -2,14 +2,6 @@
    CLIMBING.IN Portfolio CSS - FIXED
    =================================== */
 
-/* Custom Font */
-@font-face {
-    font-family: 'MyFreehand';
-    src: url('/static/fonts/MyFreehandFont2.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-}
-
 /* Reset & Base Styles */
 * {
     margin: 0;
@@ -97,7 +89,7 @@ body:has(.loading-screen:not(.hidden)) {
 }
 
 .loading-text {
-    font-family: 'MyFreehand', cursive;
+    font-family: 'Rubik Vinyl', cursive;
     text-transform: uppercase;
     font-size: 3.5rem;
     color: var(--neon-green);
@@ -894,7 +886,7 @@ body:has(.loading-screen:not(.hidden)) {
 }
 
 .logo-text {
-    font-family: 'MyFreehand', cursive;
+    font-family: 'Rubik Vinyl', cursive;
     text-transform: uppercase;
     font-size: clamp(40px, 7vw, 80px);
     font-weight: 400;
@@ -953,7 +945,7 @@ body:has(.loading-screen:not(.hidden)) {
 }
 
 .section-title {
-    font-family: 'MyFreehand', cursive;
+    font-family: 'Rubik Vinyl', cursive;
     text-transform: uppercase;
     font-size: clamp(2.2rem, 6vw, 4.5rem);
     color: var(--neon-green);
@@ -963,7 +955,7 @@ body:has(.loading-screen:not(.hidden)) {
 }
 
 .section-title-back {
-    font-family: 'MyFreehand', cursive;
+    font-family: 'Rubik Vinyl', cursive;
     text-transform: uppercase;
     font-size: clamp(2.2rem, 6vw, 4.5rem);
     color: var(--neon-green);
