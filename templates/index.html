@@ -176,11 +176,12 @@
 
                 <div class="project-image">
                     <!-- Static image (default) -->
-                    <img src="{{ project.image }}" alt="{{ project.title }}" class="project-static-img">
+                    <img src="{{ project.image }}" alt="{{ project.title }}" class="project-static-img"
+                        loading="lazy" decoding="async">
 
                     <!-- Video (plays on scroll) -->
-                    <video src="{{ url_for('static', filename=project.video) }}"
-                        class="project-video" autoplay loop muted playsinline
+                    <video data-src="{{ url_for('static', filename=project.video) }}"
+                        class="project-video" loop muted playsinline preload="none"
                         aria-label="{{ project.title }} animation"></video>
                 </div>
 
@@ -245,8 +246,8 @@
                     </div>
 
                     <div class="about-portrait-container">
-                        <video src="{{ url_for('static', filename='images/portrait.mp4') }}"
-                            class="portrait-video" autoplay loop muted playsinline
+                        <video data-src="{{ url_for('static', filename='images/portrait.mp4') }}"
+                            class="portrait-video" loop muted playsinline preload="none"
                             aria-label="Portrait animation"></video>
                     </div>
                 </div>
@@ -342,7 +343,8 @@
                 Download Resume
             </a>
 
-            <iframe src="{{ url_for('static', filename='assets/resume.pdf') }}" class="resume-iframe" frameborder="0">
+            <iframe src="{{ url_for('static', filename='assets/resume.pdf') }}" class="resume-iframe"
+                frameborder="0" loading="lazy">
             </iframe>
         </div>
     </div>

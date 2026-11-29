@@ -119,7 +119,7 @@ PROJECTS = [
             'static/assets/Beakvox branding project/b1.mp4',
             'static/assets/Beakvox branding project/b2.webp',
             'static/assets/Beakvox branding project/b3.webp',
-            'static/assets/Beakvox branding project/b4.png',
+            'static/assets/Beakvox branding project/b4.webp',
             'static/assets/Beakvox branding project/breakvoxprocess.mp4',
             'static/assets/Beakvox branding project/b5.webp',
             'static/assets/Beakvox branding project/b6.webp',
@@ -170,9 +170,9 @@ PROJECTS = [
         'description': 'Born purely out of passion, an unrecognised void led me to tell stories beyond any external pressure, simply allowing creativity to flow. While I have grown since this project, I still keep it as an account of that vulnerable expression. The following is just a glimpse, for a closer look, check out my Instagram.',
         'images': [
             'static/assets/30 days of design/1.mp4',
-            'static/assets/30 days of design/1.png',
-            'static/assets/30 days of design/2.png',
-            'static/assets/30 days of design/3.png',       
+            'static/assets/30 days of design/1.webp',
+            'static/assets/30 days of design/2.webp',
+            'static/assets/30 days of design/3.webp',
         ]
     },
     {

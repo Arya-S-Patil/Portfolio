@@ -222,12 +222,33 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (entry.target.classList.contains('project-card')) {
                     entry.target.classList.add('in-view');
                 }
-                
+
+                const lazyVideo = entry.target.classList.contains('portrait-video')
+                    ? entry.target
+                    : entry.target.querySelector('.project-video');
+                if (lazyVideo) {
+                    if (!lazyVideo.hasAttribute('src') && lazyVideo.dataset.src) {
+                        lazyVideo.src = lazyVideo.dataset.src;
+                    }
+                    if (lazyVideo.hasAttribute('src')) {
+                        lazyVideo.play().catch(error => {
+                            if (error.name !== 'AbortError') {
+                                console.error('Unable to play lazy-loaded video:', error);
+                            }
+                        });
+                    }
+                }
+
                 // Tease animation for any flip-capable element when it scrolls into view
                 if (entry.target.classList.contains('flip-card') || entry.target.id === 'logo-flip' || entry.target.classList.contains('sticker')) {
                     playTeaseAnimation(entry.target);
                     // intentionally not unobserving so it wiggles EVERY time it's seen
                 }
+            } else if (entry.target.classList.contains('project-card') || entry.target.classList.contains('portrait-video')) {
+                const lazyVideo = entry.target.classList.contains('portrait-video')
+                    ? entry.target
+                    : entry.target.querySelector('.project-video');
+                lazyVideo?.pause();
             }
         });
     }, observerOptions);
@@ -237,6 +258,10 @@ document.addEventListener('DOMContentLoaded', function() {
     projectCards.forEach(card => {
         scrollObserver.observe(card);
     });
+    const portraitVideo = document.querySelector('.portrait-video');
+    if (portraitVideo) {
+        scrollObserver.observe(portraitVideo);
+    }
 
     // Observe all flippable elements for tease animation
     const allFlippables = document.querySelectorAll('.flip-card, #logo-flip, .sticker');
@@ -300,50 +325,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let currentProjectIndex = 0;
     let projects = [];
+    const detailMediaObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+                if (!video.hasAttribute('src') && video.dataset.src) {
+                    video.src = video.dataset.src;
+                }
+                if (video.hasAttribute('src')) {
+                    video.play().catch(error => {
+                        if (error.name !== 'AbortError') {
+                            console.error('Unable to play project detail video:', error);
+                        }
+                    });
+                }
+            } else {
+                video.pause();
+            }
+        });
+    }, { root: detailImages, rootMargin: '200px 0px' });
 
     // Fetch projects data
     fetch('/api/projects')
         .then(response => response.json())
         .then(data => {
             projects = data;
-            
-            // Preload all project media in the background during the 5s loading screen
-            preloadProjectImages(projects);
         });
-
-    // Global array to prevent garbage collection of preloaded media
-    window._preloadedImages = [];
-
-    // Preloads project media so it shows up quickly when a project is clicked
-    function preloadProjectImages(projectsData) {
-        projectsData.forEach(project => {
-            // Preload detail window images
-            if (project.images && Array.isArray(project.images)) {
-                project.images.forEach(imageUrl => {
-                    if (!imageUrl.toLowerCase().endsWith('.mp4') && !imageUrl.toLowerCase().endsWith('.webm')) {
-                        const img = new Image();
-                        img.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
-                        window._preloadedImages.push(img);
-                    }
-                });
-            }
-            // Preload main static image
-            if (project.image) {
-                const img = new Image();
-                img.src = project.image.startsWith('http') ? project.image : ('/' + project.image);
-                window._preloadedImages.push(img);
-            }
-            // Preload project video
-            if (project.video) {
-                const video = document.createElement('video');
-                video.src = '/static/' + project.video;
-                video.preload = 'auto';
-                video.muted = true;
-                video.load();
-                window._preloadedImages.push(video);
-            }
-        });
-    }
 
     // Open project detail
     allProjectCards.forEach(card => {
@@ -370,20 +377,26 @@ document.addEventListener('DOMContentLoaded', function() {
         detailDescription.textContent = project.description;
 
         // Clear and populate images
+        detailImages.querySelectorAll('video').forEach(video => {
+            detailMediaObserver.unobserve(video);
+        });
         detailImages.innerHTML = '';
         project.images.forEach(imageUrl => {
             let mediaEl;
             if (imageUrl.toLowerCase().endsWith('.mp4') || imageUrl.toLowerCase().endsWith('.webm')) {
                 mediaEl = document.createElement('video');
-                mediaEl.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
-                mediaEl.autoplay = true;
+                mediaEl.dataset.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
                 mediaEl.loop = true;
                 mediaEl.muted = true;
                 mediaEl.playsInline = true;
+                mediaEl.preload = 'none';
+                detailMediaObserver.observe(mediaEl);
             } else {
                 mediaEl = document.createElement('img');
                 mediaEl.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
                 mediaEl.alt = project.title;
+                mediaEl.loading = 'lazy';
+                mediaEl.decoding = 'async';
             }
             detailImages.appendChild(mediaEl);
         });
