@@ -1,7 +1,11 @@
 from flask import Flask, render_template, jsonify, request, send_from_directory
+import mimetypes
 import os
 
+mimetypes.add_type('image/webp', '.webp')
+
 app = Flask(__name__)
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 60 * 60 * 24
 
 # Project data - organized for the specific grid layout
 PROJECTS = [

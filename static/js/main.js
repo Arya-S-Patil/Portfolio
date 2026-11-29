@@ -393,10 +393,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 detailMediaObserver.observe(mediaEl);
             } else {
                 mediaEl = document.createElement('img');
-                mediaEl.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
-                mediaEl.alt = project.title;
                 mediaEl.loading = 'lazy';
                 mediaEl.decoding = 'async';
+                mediaEl.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
+                mediaEl.alt = project.title;
             }
             detailImages.appendChild(mediaEl);
         });
