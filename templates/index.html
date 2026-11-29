@@ -64,7 +64,11 @@
 
                 <!-- Central Image -->
                 <div class="image-flip">
-                    <img src="{{ url_for('static', filename='images/profile.webp') }}" alt="Profile">
+                    {% set profile_path = url_for('static', filename='images/profile.webp') %}
+                    {% set profile_srcset = responsive_srcset(profile_path) %}
+                    <img src="{{ profile_path }}" alt="Profile"
+                        {% if profile_srcset %}srcset="{{ profile_srcset }}"
+                        sizes="(max-width: 483px) 300px, (max-width: 806px) 62vw, 500px"{% endif %}>
                 </div>
 
                 <!-- Sticker 1 - Top Left -->
@@ -176,7 +180,10 @@
 
                 <div class="project-image">
                     <!-- Static image (default) -->
+                    {% set image_srcset = responsive_srcset(project.image, 800) %}
                     <img src="{{ project.image }}" alt="{{ project.title }}" class="project-static-img"
+                        {% if image_srcset %}srcset="{{ image_srcset }}"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1400px) 50vw, 700px"{% endif %}
                         loading="lazy" decoding="async">
 
                     <!-- Video (plays on scroll) -->
@@ -343,7 +350,7 @@
                 Download Resume
             </a>
 
-            <iframe src="{{ url_for('static', filename='assets/resume.pdf') }}" class="resume-iframe"
+            <iframe data-src="{{ url_for('static', filename='assets/resume.pdf') }}" class="resume-iframe"
                 frameborder="0" loading="lazy">
             </iframe>
         </div>
@@ -398,7 +405,7 @@
     </div>
 
     <!-- JavaScript -->
-    <script src="{{ url_for('static', filename='js/main.js') }}?v=1.2"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=1.5"></script>
 </body>
 
 </html>

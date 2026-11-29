@@ -326,6 +326,8 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentProjectIndex = 0;
     let projects = [];
     let detailGalleryItems = [];
+    let detailGallerySrcsets = [];
+    let detailGalleryMobileSrcsets = [];
     let nextDetailGalleryIndex = 0;
     let observedDetailGalleryTail = null;
     let detailGalleryActive = false;
@@ -374,6 +376,8 @@ document.addEventListener('DOMContentLoaded', function() {
         stopDetailMedia();
         detailImages.replaceChildren();
         detailGalleryItems = [];
+        detailGallerySrcsets = [];
+        detailGalleryMobileSrcsets = [];
         nextDetailGalleryIndex = 0;
     }
 
@@ -406,10 +410,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function appendNextDetailGalleryBatch() {
+        const batchStartIndex = nextDetailGalleryIndex;
         const batch = detailGalleryItems.slice(nextDetailGalleryIndex, nextDetailGalleryIndex + 2);
         nextDetailGalleryIndex += batch.length;
 
-        batch.forEach(imageUrl => {
+        batch.forEach((imageUrl, batchIndex) => {
             let mediaEl;
             if (imageUrl.toLowerCase().endsWith('.mp4') || imageUrl.toLowerCase().endsWith('.webm')) {
                 mediaEl = document.createElement('video');
@@ -422,6 +427,14 @@ document.addEventListener('DOMContentLoaded', function() {
             } else {
                 mediaEl = document.createElement('img');
                 mediaEl.decoding = 'async';
+                const imageIndex = batchStartIndex + batchIndex;
+                const srcset = window.matchMedia('(max-width: 1024px)').matches
+                    ? detailGalleryMobileSrcsets[imageIndex]
+                    : detailGallerySrcsets[imageIndex];
+                if (srcset) {
+                    mediaEl.srcset = srcset;
+                    mediaEl.sizes = '(max-width: 1024px) 100vw, calc(100vw - 400px)';
+                }
                 mediaEl.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
                 mediaEl.alt = detailTitleFront.textContent;
             }
@@ -470,6 +483,8 @@ document.addEventListener('DOMContentLoaded', function() {
         clearDetailGallery();
         detailGalleryActive = true;
         detailGalleryItems = project.images;
+        detailGallerySrcsets = project.gallery_srcsets || [];
+        detailGalleryMobileSrcsets = project.gallery_mobile_srcsets || detailGallerySrcsets;
         appendNextDetailGalleryBatch();
 
         // Scroll back to top
@@ -554,9 +569,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const resumeModal = document.getElementById('resume-modal');
     const viewResumeBtn = document.getElementById('view-resume-btn');
     const closeResumeBtn = document.getElementById('close-resume');
+    const resumeFrame = resumeModal.querySelector('.resume-iframe');
 
     if (viewResumeBtn) {
         viewResumeBtn.addEventListener('click', function() {
+            if (resumeFrame && !resumeFrame.hasAttribute('src')) {
+                resumeFrame.src = resumeFrame.dataset.src;
+            }
             resumeModal.classList.add('active');
             document.body.style.overflow = 'hidden';
         });

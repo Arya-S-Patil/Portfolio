@@ -1,11 +1,31 @@
 from flask import Flask, render_template, jsonify, request, send_from_directory
+import json
 import mimetypes
 import os
+from pathlib import Path
+from urllib.parse import quote
 
 mimetypes.add_type('image/webp', '.webp')
 
 app = Flask(__name__)
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 60 * 60 * 24
+with open(Path(app.root_path) / 'static' / 'responsive-images.json', encoding='utf-8') as manifest_file:
+    RESPONSIVE_IMAGE_VARIANTS = json.load(manifest_file)
+
+
+def responsive_srcset(image_path, max_width=None):
+    variants = RESPONSIVE_IMAGE_VARIANTS.get(image_path.lstrip('/'))
+    if not variants:
+        return None
+    if max_width is not None:
+        variants = [variant for variant in variants if variant['width'] <= max_width]
+    return ', '.join(
+        f"{quote('/' + variant['src'], safe='/')} {variant['width']}w"
+        for variant in variants
+    )
+
+
+app.jinja_env.globals['responsive_srcset'] = responsive_srcset
 
 # Project data - organized for the specific grid layout
 PROJECTS = [
@@ -105,7 +125,7 @@ PROJECTS = [
             'static/assets/Artist way zine/13.webp',
             'static/assets/Artist way zine/14.webp',
             'static/assets/Artist way zine/15.mp4',
-            'static/assets/Artist way zine/last_video.webm'
+            'static/assets/Artist way zine/last_video.mp4'
         ]
     },
     
@@ -221,6 +241,23 @@ CATEGORIES = [
    
 ]
 
+
+def projects_with_responsive_images(projects):
+    return [
+        {
+            **project,
+            'image_srcset': responsive_srcset(project['image'], 800),
+            'gallery_srcsets': [
+                responsive_srcset(image, 1000) for image in project['images']
+            ],
+            'gallery_mobile_srcsets': [
+                responsive_srcset(image, 800) for image in project['images']
+            ],
+        }
+        for project in projects
+    ]
+
+
 @app.route('/')
 def index():
     """Main page route"""
@@ -229,15 +266,15 @@ def index():
 @app.route('/api/projects')
 def get_projects():
     """API endpoint to get all projects"""
-    return jsonify(PROJECTS)
+    return jsonify(projects_with_responsive_images(PROJECTS))
 
 @app.route('/api/projects/<category>')
 def get_projects_by_category(category):
     """API endpoint to get projects by category"""
     if category == 'all':
-        return jsonify(PROJECTS)
+        return jsonify(projects_with_responsive_images(PROJECTS))
     filtered = [p for p in PROJECTS if p['category_slug'] == category]
-    return jsonify(filtered)
+    return jsonify(projects_with_responsive_images(filtered))
 
 @app.route('/api/contact', methods=['POST'])
 def contact():
