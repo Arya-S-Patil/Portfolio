@@ -325,6 +325,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let currentProjectIndex = 0;
     let projects = [];
+    let detailGalleryItems = [];
+    let nextDetailGalleryIndex = 0;
+    let observedDetailGalleryTail = null;
+    let detailGalleryActive = false;
     const detailMediaObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             const video = entry.target;
@@ -344,6 +348,93 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }, { root: detailImages, rootMargin: '200px 0px' });
+    const detailGalleryObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && entry.target === observedDetailGalleryTail) {
+                detailGalleryObserver.unobserve(entry.target);
+                observedDetailGalleryTail = null;
+                appendNextDetailGalleryBatch();
+            }
+        });
+    }, { root: detailImages, rootMargin: '400px 0px' });
+
+    function stopDetailMedia() {
+        detailGalleryActive = false;
+        detailGalleryObserver.disconnect();
+        detailMediaObserver.disconnect();
+        observedDetailGalleryTail = null;
+        detailImages.querySelectorAll('video').forEach(video => {
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+        });
+    }
+
+    function clearDetailGallery() {
+        stopDetailMedia();
+        detailImages.replaceChildren();
+        detailGalleryItems = [];
+        nextDetailGalleryIndex = 0;
+    }
+
+    function observeDetailGalleryTailWhenReady(tail) {
+        const pendingImages = Array.from(detailImages.children)
+            .slice(-2)
+            .filter(media => media.tagName === 'IMG' && !media.complete);
+
+        if (pendingImages.length) {
+            Promise.all(pendingImages.map(image => new Promise(resolve => {
+                image.addEventListener('load', resolve, { once: true });
+                image.addEventListener('error', resolve, { once: true });
+            }))).then(() => {
+                if (detailImages.lastElementChild === tail) {
+                    observeDetailGalleryTail(tail);
+                }
+            });
+            return;
+        }
+
+        observeDetailGalleryTail(tail);
+    }
+
+    function observeDetailGalleryTail(tail) {
+        if (!detailGalleryActive || detailImages.lastElementChild !== tail) {
+            return;
+        }
+        observedDetailGalleryTail = tail;
+        detailGalleryObserver.observe(tail);
+    }
+
+    function appendNextDetailGalleryBatch() {
+        const batch = detailGalleryItems.slice(nextDetailGalleryIndex, nextDetailGalleryIndex + 2);
+        nextDetailGalleryIndex += batch.length;
+
+        batch.forEach(imageUrl => {
+            let mediaEl;
+            if (imageUrl.toLowerCase().endsWith('.mp4') || imageUrl.toLowerCase().endsWith('.webm')) {
+                mediaEl = document.createElement('video');
+                mediaEl.dataset.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
+                mediaEl.loop = true;
+                mediaEl.muted = true;
+                mediaEl.playsInline = true;
+                mediaEl.preload = 'none';
+                detailMediaObserver.observe(mediaEl);
+            } else {
+                mediaEl = document.createElement('img');
+                mediaEl.decoding = 'async';
+                mediaEl.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
+                mediaEl.alt = detailTitleFront.textContent;
+            }
+            detailImages.appendChild(mediaEl);
+        });
+
+        if (nextDetailGalleryIndex < detailGalleryItems.length) {
+            const tail = detailImages.lastElementChild;
+            if (tail) {
+                observeDetailGalleryTailWhenReady(tail);
+            }
+        }
+    }
 
     // Fetch projects data
     fetch('/api/projects')
@@ -376,30 +467,10 @@ document.addEventListener('DOMContentLoaded', function() {
         detailTitleBack.textContent = project.flip_text || project.title;
         detailDescription.textContent = project.description;
 
-        // Clear and populate images
-        detailImages.querySelectorAll('video').forEach(video => {
-            detailMediaObserver.unobserve(video);
-        });
-        detailImages.innerHTML = '';
-        project.images.forEach(imageUrl => {
-            let mediaEl;
-            if (imageUrl.toLowerCase().endsWith('.mp4') || imageUrl.toLowerCase().endsWith('.webm')) {
-                mediaEl = document.createElement('video');
-                mediaEl.dataset.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
-                mediaEl.loop = true;
-                mediaEl.muted = true;
-                mediaEl.playsInline = true;
-                mediaEl.preload = 'none';
-                detailMediaObserver.observe(mediaEl);
-            } else {
-                mediaEl = document.createElement('img');
-                mediaEl.loading = 'lazy';
-                mediaEl.decoding = 'async';
-                mediaEl.src = imageUrl.startsWith('http') ? imageUrl : ('/' + imageUrl);
-                mediaEl.alt = project.title;
-            }
-            detailImages.appendChild(mediaEl);
-        });
+        clearDetailGallery();
+        detailGalleryActive = true;
+        detailGalleryItems = project.images;
+        appendNextDetailGalleryBatch();
 
         // Scroll back to top
         if (detailImages) {
@@ -422,6 +493,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function closeProjectDetail(isHistoryPop = false) {
         const wasActive = projectDetail.classList.contains('active');
+        stopDetailMedia();
         projectDetail.classList.remove('active');
         document.body.style.overflow = '';
         
