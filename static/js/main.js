@@ -217,8 +217,7 @@ document.addEventListener('DOMContentLoaded', function() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                
-                // Special handling for project cards - play video
+
                 if (entry.target.classList.contains('project-card')) {
                     entry.target.classList.add('in-view');
                 }
@@ -328,6 +327,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let detailGalleryItems = [];
     let detailGallerySrcsets = [];
     let detailGalleryMobileSrcsets = [];
+    let detailGalleryPosters = [];
     let nextDetailGalleryIndex = 0;
     let observedDetailGalleryTail = null;
     let detailGalleryActive = false;
@@ -378,6 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
         detailGalleryItems = [];
         detailGallerySrcsets = [];
         detailGalleryMobileSrcsets = [];
+        detailGalleryPosters = [];
         nextDetailGalleryIndex = 0;
     }
 
@@ -423,6 +424,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 mediaEl.muted = true;
                 mediaEl.playsInline = true;
                 mediaEl.preload = 'none';
+                mediaEl.setAttribute('aria-label', 'Project video');
+                const poster = detailGalleryPosters[batchStartIndex + batchIndex];
+                if (poster) {
+                    mediaEl.poster = poster.startsWith('http') ? poster : ('/' + poster);
+                }
                 detailMediaObserver.observe(mediaEl);
             } else {
                 mediaEl = document.createElement('img');
@@ -485,6 +491,7 @@ document.addEventListener('DOMContentLoaded', function() {
         detailGalleryItems = project.images;
         detailGallerySrcsets = project.gallery_srcsets || [];
         detailGalleryMobileSrcsets = project.gallery_mobile_srcsets || detailGallerySrcsets;
+        detailGalleryPosters = project.gallery_posters || [];
         appendNextDetailGalleryBatch();
 
         // Scroll back to top

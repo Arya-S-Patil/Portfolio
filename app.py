@@ -241,6 +241,14 @@ CATEGORIES = [
    
 ]
 
+GALLERY_VIDEO_POSTERS = {
+    'static/assets/Artist way zine/15.mp4': 'static/video-posters/artist-way-15.jpg',
+    'static/assets/Artist way zine/last_video.mp4': 'static/video-posters/artist-way-last.jpg',
+    'static/assets/Beakvox branding project/b1.mp4': 'static/video-posters/beakvox-b1.jpg',
+    'static/assets/Beakvox branding project/breakvoxprocess.mp4': 'static/video-posters/beakvox-process.jpg',
+    'static/assets/30 days of design/1.mp4': 'static/assets/30 days of design/1.webp',
+}
+
 
 def projects_with_responsive_images(projects):
     return [
@@ -248,10 +256,13 @@ def projects_with_responsive_images(projects):
             **project,
             'image_srcset': responsive_srcset(project['image'], 800),
             'gallery_srcsets': [
-                responsive_srcset(image, 1000) for image in project['images']
+                responsive_srcset(image, 800) for image in project['images']
             ],
             'gallery_mobile_srcsets': [
                 responsive_srcset(image, 800) for image in project['images']
+            ],
+            'gallery_posters': [
+                GALLERY_VIDEO_POSTERS.get(image) for image in project['images']
             ],
         }
         for project in projects

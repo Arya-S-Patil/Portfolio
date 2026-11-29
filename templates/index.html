@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Rubik+Vinyl&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=1.4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=1.5">
 </head>
 
 <body>
@@ -186,7 +186,6 @@
                         sizes="(max-width: 768px) 100vw, (max-width: 1400px) 50vw, 700px"{% endif %}
                         loading="lazy" decoding="async">
 
-                    <!-- Video (plays on scroll) -->
                     <video data-src="{{ url_for('static', filename=project.video) }}"
                         class="project-video" loop muted playsinline preload="none"
                         aria-label="{{ project.title }} animation"></video>
@@ -405,7 +404,7 @@
     </div>
 
     <!-- JavaScript -->
-    <script src="{{ url_for('static', filename='js/main.js') }}?v=1.5"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=1.7"></script>
 </body>
 
 </html>

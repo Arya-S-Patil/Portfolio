@@ -1102,7 +1102,6 @@ body:has(.loading-screen:not(.hidden)) {
     transition: opacity 0.5s ease;
 }
 
-/* Project video - hidden by default */
 .project-video {
     position: absolute;
     top: 0;
@@ -1111,7 +1110,6 @@ body:has(.loading-screen:not(.hidden)) {
     transition: opacity 0.5s ease;
 }
 
-/* When project card is in view, show its video */
 .project-card.in-view .project-static-img {
     opacity: 0;
 }

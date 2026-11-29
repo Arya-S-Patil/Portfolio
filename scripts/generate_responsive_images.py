@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIC_DIR = ROOT / 'static'
 OUTPUT_DIR = STATIC_DIR / 'responsive'
 MANIFEST_PATH = STATIC_DIR / 'responsive-images.json'
-VARIANT_WIDTHS = (480, 800, 1000)
+VARIANT_WIDTHS = (480, 800, 1400)
 RESAMPLING_FILTER = getattr(Image, 'Resampling', Image).LANCZOS
 
 
